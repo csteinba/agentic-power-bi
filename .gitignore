@@ -1,0 +1,12 @@
+node_modules/
+# Power BI Desktop user state and cached data
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+*.pbix
+*.pbit
+# Secrets and screenshots never belong in the repo
+.env
+.env.*
+**/screenshots/
+.DS_Store

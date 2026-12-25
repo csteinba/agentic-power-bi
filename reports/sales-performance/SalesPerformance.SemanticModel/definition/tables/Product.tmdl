@@ -1,0 +1,41 @@
+/// Products of the fictitious outdoor retailer, one row per product. Sample data.
+table Product
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+	/// Product name as shown to customers.
+	column Product
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: product
+
+	/// Product group: Bags, Apparel or Accessories.
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [product_key = Int64.Type, product = text, category = text],
+				        {
+				        {1, "Trail Backpack", "Bags"},
+				        {2, "City Messenger", "Bags"},
+				        {3, "Travel Duffel", "Bags"},
+				        {4, "Rain Shell", "Apparel"},
+				        {5, "Merino Tee", "Apparel"},
+				        {6, "Down Vest", "Apparel"},
+				        {7, "Steel Bottle", "Accessories"},
+				        {8, "Head Torch", "Accessories"}
+				        })
+				in
+				    Source

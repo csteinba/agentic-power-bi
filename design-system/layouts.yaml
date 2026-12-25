@@ -1,0 +1,41 @@
+# Ready-made page grids. Copy one layout into pages[].layout_contract.grid.regions of a spec.
+# Boxes are [column_start, row_start, column_end, row_end] on a 12 x 12 grid, end exclusive.
+layouts:
+  executive-summary:
+    use_when: "A decision maker scans the page in ten seconds: is it on track, and where does it come from?"
+    archetype: Executive
+    regions:
+      header:  [1, 1, 8, 2]
+      filters: [8, 1, 13, 2]
+      kpis:    [1, 2, 13, 4]
+      trend:   [1, 4, 8, 9]
+      drivers: [8, 4, 13, 9]
+      detail:  [1, 9, 13, 13]
+  analytical-canvas:
+    use_when: "An analyst filters and drills to explain why a number moved."
+    archetype: Analytical
+    regions:
+      header: [1, 1, 13, 2]
+      rail:   [1, 2, 3, 13]
+      hero:   [3, 2, 13, 7]
+      left:   [3, 7, 8, 13]
+      right:  [8, 7, 13, 13]
+  operational-monitor:
+    use_when: "Operators look for exceptions and act on a list."
+    archetype: Operational
+    regions:
+      header:     [1, 1, 8, 2]
+      filters:    [8, 1, 13, 2]
+      kpis:       [1, 2, 13, 4]
+      exceptions: [1, 4, 9, 13]
+      load:       [9, 4, 13, 8]
+      aging:      [9, 8, 13, 13]
+  comparative-benchmark:
+    use_when: "Entities are ranked against each other, a plan or a benchmark."
+    archetype: Comparative
+    regions:
+      header:   [1, 1, 8, 2]
+      filters:  [8, 1, 13, 2]
+      ranking:  [1, 2, 7, 13]
+      variance: [7, 2, 13, 7]
+      detail:   [7, 7, 13, 13]

@@ -1,0 +1,11 @@
+relationship 'Sales to Date'
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship 'Sales to Product'
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 'Sales to Region'
+	fromColumn: Sales.'Region Key'
+	toColumn: Region.'Region Key'

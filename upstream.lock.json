@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "name": "microsoft/skills-for-fabric",
+      "repo": "https://github.com/microsoft/skills-for-fabric.git",
+      "commit": "25648a4efe364a302bf07940c8792ea98aab4047",
+      "date": "2026-12-20",
+      "license": "MIT",
+      "paths": [
+        {
+          "from": "plugins/powerbi-authoring/skills/powerbi-report-cli",
+          "to": ".github/skills/powerbi-report-cli"
+        },
+        {
+          "from": "plugins/powerbi-authoring/skills/semantic-model-authoring",
+          "to": ".github/skills/semantic-model-authoring"
+        },
+        {
+          "from": "plugins/powerbi-authoring/common",
+          "to": ".github/common"
+        },
+        {
+          "from": "LICENSE",
+          "to": "docs/licenses/skills-for-fabric.txt"
+        }
+      ]
+    },
+    {
+      "name": "mattpocock/skills",
+      "repo": "https://github.com/mattpocock/skills.git",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "date": "2026-12-23",
+      "license": "MIT",
+      "paths": [
+        {
+          "from": "skills/productivity/grilling",
+          "to": ".github/skills/grilling"
+        },
+        {
+          "from": "LICENSE",
+          "to": "docs/licenses/mattpocock-skills.txt"
+        }
+      ]
+    }
+  ]
+}

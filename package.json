@@ -1,0 +1,23 @@
+{
+  "name": "agentic-power-bi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Framework for building Power BI reports with a coding agent: idea, spec, model, report, review.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "new": "node scripts/new-report.mjs",
+    "check:spec": "node scripts/check-spec.mjs",
+    "mock": "node scripts/mock-spec.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "check": "node scripts/check-report.mjs",
+    "design": "node scripts/build-design-system.mjs",
+    "theme": "node scripts/apply-theme.mjs",
+    "upstream": "node scripts/update-upstream.mjs"
+  },
+  "dependencies": {
+    "@microsoft/powerbi-report-authoring-cli": "0.5.0",
+    "yaml": "2.8.3"
+  }
+}

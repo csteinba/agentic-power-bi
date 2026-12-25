@@ -1,0 +1,11 @@
+/// Database server of the source system. Set per environment, never add credentials.
+expression Server = "your-server.example.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+/// Database name on the server.
+expression Database = "YourDatabase" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+/// First calendar year in the Date table. Cover the oldest fact row and the year before it.
+expression 'First Year' = 2023 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
+
+/// Last calendar year in the Date table. Cover the newest fact row.
+expression 'Last Year' = 2025 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]

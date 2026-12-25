@@ -1,0 +1,37 @@
+/// Sales regions, one row per region. Sample data.
+table Region
+
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: region_key
+
+	/// Sales region the order was shipped to.
+	column Region
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: region
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [region_key = Int64.Type, region = text, country = text],
+				        {
+				        {1, "North", "Germany"},
+				        {2, "South", "Germany"},
+				        {3, "West", "Germany"},
+				        {4, "Austria", "Austria"},
+				        {5, "Switzerland", "Switzerland"}
+				        })
+				in
+				    Source

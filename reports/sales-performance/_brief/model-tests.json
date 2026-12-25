@@ -1,0 +1,84 @@
+{
+  "description": "Run every query through the modeling MCP server (dax_query_operations) after a refresh. expected is a scalar, null for blank, or an object keyed by the first column.",
+  "source": "Computed from sample-data/sales.csv outside Power BI",
+  "tests": [
+    {
+      "name": "All order lines loaded",
+      "query": "EVALUATE ROW ( \"Value\", COUNTROWS ( 'Sales' ) )",
+      "expected": 1436,
+      "tolerance": 0
+    },
+    {
+      "name": "No sales without a product",
+      "query": "EVALUATE ROW ( \"Value\", COUNTROWS ( FILTER ( 'Sales', ISBLANK ( RELATED ( 'Product'[Product] ) ) ) ) + 0 )",
+      "expected": 0,
+      "tolerance": 0
+    },
+    {
+      "name": "Revenue 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Revenue] ), 'Date'[Year] = 2025 )",
+      "expected": 84076.9,
+      "tolerance": 0.005
+    },
+    {
+      "name": "Revenue 2025, last year",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Revenue (LY)] ), 'Date'[Year] = 2025 )",
+      "expected": 74269.0,
+      "tolerance": 0.005
+    },
+    {
+      "name": "Revenue change 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Revenue (YoY) (%)] ), 'Date'[Year] = 2025 )",
+      "expected": 0.132059,
+      "tolerance": 1e-05
+    },
+    {
+      "name": "Revenue change is blank in the first year",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Revenue (YoY) (%)] ), 'Date'[Year] = 2023 )",
+      "expected": null,
+      "tolerance": 0
+    },
+    {
+      "name": "Cost 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Cost] ), 'Date'[Year] = 2025 )",
+      "expected": 44925.06,
+      "tolerance": 0.005
+    },
+    {
+      "name": "Margin 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Margin] ), 'Date'[Year] = 2025 )",
+      "expected": 39151.84,
+      "tolerance": 0.005
+    },
+    {
+      "name": "Margin share 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Margin (%)] ), 'Date'[Year] = 2025 )",
+      "expected": 0.465667,
+      "tolerance": 1e-05
+    },
+    {
+      "name": "Orders 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Orders] ), 'Date'[Year] = 2025 )",
+      "expected": 314,
+      "tolerance": 0
+    },
+    {
+      "name": "Revenue per order 2025",
+      "query": "EVALUATE CALCULATETABLE ( ROW ( \"Value\", [Revenue per Order] ), 'Date'[Year] = 2025 )",
+      "expected": 267.7608,
+      "tolerance": 0.001
+    },
+    {
+      "name": "Revenue 2025 by region",
+      "query": "EVALUATE SUMMARIZECOLUMNS ( 'Region'[Region], TREATAS ( { 2025 }, 'Date'[Year] ), \"Value\", [Revenue] ) ORDER BY 'Region'[Region]",
+      "expected": {
+        "North": 17404.25,
+        "South": 22243.5,
+        "West": 18402.4,
+        "Austria": 17585.55,
+        "Switzerland": 8441.2
+      },
+      "tolerance": 0.005
+    }
+  ]
+}
