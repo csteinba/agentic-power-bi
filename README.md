@@ -40,16 +40,6 @@ Something looks wrong? Paste the error or a screenshot and ask for `fix-report`.
 
 **First run:** open `reports/sales-performance/SalesPerformance.pbip` on the Windows PC and press Refresh. It is a small complete example with embedded, fictitious data.
 
-## Where each step runs
-
-| | Mac or Linux | Windows with Power BI Desktop |
-| --- | --- | --- |
-| Interview, spec, mock, static checks | yes | yes |
-| Model through the local MCP server | no on macOS | yes |
-| Refresh, DAX tests, reload, screenshots | no | yes |
-
-A good split: grill and specify on the Mac, push, then run `/implement-report` on the Windows PC.
-
 ## What is in the box
 
 ```text
